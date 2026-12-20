@@ -1,0 +1,167 @@
+{
+  "username": "medhanasoorya2007",
+  "name": "Soorya",
+  "shortName": "SOORYA",
+  "role": "Developer building web apps with JavaScript, TypeScript and C",
+  "location": "",
+  "avatar": {
+    "path": "profile/avatar.jpg",
+    "focusX": 0.5,
+    "focusY": 0.42,
+    "zoom": 1
+  },
+  "about": [
+    {
+      "msg": "polishing my portfolio website",
+      "when": "today"
+    },
+    {
+      "msg": "practising data structures and algorithms in C",
+      "when": "this week"
+    },
+    {
+      "msg": "shipped an expense tracker in JavaScript",
+      "when": "last month"
+    },
+    {
+      "msg": "first commit: hello, GitHub",
+      "when": "2025"
+    }
+  ],
+  "stack": [
+    "JavaScript",
+    "TypeScript",
+    "C",
+    "Python",
+    "HTML5",
+    "CSS",
+    "React",
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "Vite",
+    "Git",
+    "GitHub",
+    "npm"
+  ],
+  "logoColors": "brand",
+  "projects": [
+    {
+      "name": "portfolio",
+      "url": "https://github.com/medhanasoorya2007/portfolio",
+      "description": "My personal portfolio website, built with Vite.",
+      "language": "JavaScript",
+      "tags": [
+        "Vite",
+        "CSS",
+        "Portfolio"
+      ]
+    },
+    {
+      "name": "Expense-tracker",
+      "url": "https://github.com/medhanasoorya2007/Expense-tracker",
+      "description": "MERN expense tracker with JWT login, income and expense charts and Excel export.",
+      "language": "JavaScript",
+      "tags": [
+        "React",
+        "Node.js",
+        "MongoDB"
+      ]
+    },
+    {
+      "name": "calculator",
+      "url": "https://github.com/medhanasoorya2007/calculator",
+      "description": "My first project: a calculator for the browser.",
+      "language": "JavaScript",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ]
+    },
+    {
+      "name": "DSA-C-programming",
+      "url": "https://github.com/medhanasoorya2007/DSA-C-programming",
+      "description": "Data structures and algorithms practice, written in C.",
+      "language": "C",
+      "tags": [
+        "DSA",
+        "C"
+      ]
+    },
+    {
+      "name": "diabetic-retinopathy",
+      "url": "https://github.com/medhanasoorya2007/diabetic-retinopathy",
+      "description": "Diabetic retinopathy project. Code coming soon.",
+      "language": "",
+      "tags": [
+        "Health",
+        "WIP"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "type": "instagram",
+      "label": "Instagram",
+      "sub": "@m.e.soorya",
+      "url": "https://www.instagram.com/m.e.soorya/"
+    },
+    {
+      "type": "github",
+      "label": "GitHub",
+      "sub": "medhanasoorya2007",
+      "url": "https://github.com/medhanasoorya2007"
+    },
+    {
+      "type": "linkedin",
+      "label": "LinkedIn",
+      "sub": "dhanasoorya-m-e",
+      "url": "https://www.linkedin.com/in/dhanasoorya-m-e"
+    },
+    {
+      "type": "email",
+      "label": "Email",
+      "sub": "Send an email",
+      "url": "mailto:medhanasoorya2007@gmail.com"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#F3F7FD",
+      "border": "#CBDAF0",
+      "text": "#0B1A33",
+      "muted": "#546A8C",
+      "levels": [
+        "#E1EAF6",
+        "#B9D3F7",
+        "#6FA8F2",
+        "#1F6FEB",
+        "#0A3C94"
+      ],
+      "glow": "#8CBBFF",
+      "extra": [
+        "#0E9AA7",
+        "#6D5BD0"
+      ]
+    },
+    "dark": {
+      "card": "#0B1220",
+      "border": "#1D2B45",
+      "text": "#E8F1FF",
+      "muted": "#8DA2C4",
+      "levels": [
+        "#131F33",
+        "#0F3A7D",
+        "#1A5FCC",
+        "#388BFD",
+        "#8FC2FF"
+      ],
+      "glow": "#D6E8FF",
+      "extra": [
+        "#2DD4E0",
+        "#A78BFA"
+      ]
+    }
+  }
+}
