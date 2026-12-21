@@ -1,9 +1,15 @@
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const ROOT = new URL('../', import.meta.url);
-const TYPES = { '.svg': 'image/svg+xml', '.html': 'text/html; charset=utf-8', '.json': 'application/json' };
+const ROOT_DIR = fileURLToPath(ROOT);
+const TYPES = {
+  '.svg': 'image/svg+xml',
+  '.html': 'text/html; charset=utf-8',
+  '.json': 'application/json',
+};
 
 /** Turns README.md into a page with a light and a dark panel at GitHub's README width. */
 export async function previewHtml({ inline = false } = {}) {
@@ -11,15 +17,23 @@ export async function previewHtml({ inline = false } = {}) {
   const cache = {};
   const src = async (p) => {
     if (!inline) return '/' + p;
-    cache[p] ??= 'data:image/svg+xml;base64,' + (await fs.readFile(new URL(p, ROOT))).toString('base64');
+    cache[p] ??=
+      'data:image/svg+xml;base64,' +
+      (await fs.readFile(new URL(p, ROOT))).toString('base64');
     return cache[p];
   };
   const panel = async (mode) => {
     let html = readme.replace(/<!--[\s\S]*?-->/g, '');
     for (const m of html.match(/<picture>[\s\S]*?<\/picture>/g) ?? []) {
       const img = m.match(/<img [^>]*>/)[0];
-      const file = (mode === 'dark' ? m.match(/srcset="([^"]+)"/)[1] : img.match(/src="([^"]+)"/)[1]);
-      html = html.replace(m, img.replace(/src="[^"]+"/, `src="${await src(file)}"`));
+      const file =
+        mode === 'dark'
+          ? m.match(/srcset="([^"]+)"/)[1]
+          : img.match(/src="([^"]+)"/)[1];
+      html = html.replace(
+        m,
+        img.replace(/src="[^"]+"/, `src="${await src(file)}"`)
+      );
     }
     return html.replace(/<a href/g, '<a target="_blank" rel="noopener" href');
   };
@@ -46,23 +60,43 @@ select{font:inherit;padding:4px}
 </body></html>`;
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const si = process.argv.indexOf('--static');
   if (si > 0) {
-    await fs.writeFile(process.argv[si + 1], await previewHtml({ inline: true }));
+    await fs.writeFile(
+      process.argv[si + 1],
+      await previewHtml({ inline: true })
+    );
     console.log('Wrote', process.argv[si + 1]);
   } else {
     const port = Number(process.env.PORT) || 4173;
-    http.createServer(async (req, res) => {
-      try {
-        const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-        if (url === '/') { res.writeHead(200, { 'Content-Type': TYPES['.html'] }); return res.end(await previewHtml()); }
-        const file = path.join(ROOT.pathname, url);
-        if (!file.startsWith(ROOT.pathname + 'profile/cards/')) { res.writeHead(404); return res.end('Not found'); }
-        res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
-        res.end(await fs.readFile(file));
-      } catch { res.writeHead(404); res.end('Not found'); }
-    }).listen(port, () => console.log(`Preview: http://localhost:${port}`));
+    const cardsDir = path.join(ROOT_DIR, 'profile', 'cards') + path.sep;
+    http
+      .createServer(async (req, res) => {
+        try {
+          const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+          if (url === '/') {
+            res.writeHead(200, { 'Content-Type': TYPES['.html'] });
+            return res.end(await previewHtml());
+          }
+          const file = path.join(ROOT_DIR, url);
+          if (!file.startsWith(cardsDir)) {
+            res.writeHead(404);
+            return res.end('Not found');
+          }
+          res.writeHead(200, {
+            'Content-Type':
+              TYPES[path.extname(file)] ?? 'application/octet-stream',
+          });
+          res.end(await fs.readFile(file));
+        } catch {
+          res.writeHead(404);
+          res.end('Not found');
+        }
+      })
+      .listen(port, () => console.log(`Preview: http://localhost:${port}`));
   }
 }

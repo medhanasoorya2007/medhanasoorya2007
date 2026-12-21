@@ -7,8 +7,10 @@
   "avatar": {
     "path": "profile/avatar.png",
     "focusX": 0.5,
-    "focusY": 0.42,
-    "zoom": 1
+    "focusY": 0.46,
+    "zoom": 1.6,
+    "gamma": 0.7,
+    "bgTolerance": 14
   },
   "about": [
     {
@@ -51,53 +53,35 @@
       "url": "https://github.com/medhanasoorya2007/portfolio",
       "description": "My personal portfolio website, built with Vite.",
       "language": "JavaScript",
-      "tags": [
-        "Vite",
-        "CSS",
-        "Portfolio"
-      ]
+      "tags": ["Vite", "CSS", "Portfolio"]
     },
     {
       "name": "Expense-tracker",
       "url": "https://github.com/medhanasoorya2007/Expense-tracker",
       "description": "MERN expense tracker with JWT login, income and expense charts and Excel export.",
       "language": "JavaScript",
-      "tags": [
-        "React",
-        "Node.js",
-        "MongoDB"
-      ]
+      "tags": ["React", "Node.js", "MongoDB"]
     },
     {
       "name": "calculator",
       "url": "https://github.com/medhanasoorya2007/calculator",
       "description": "My first project: a calculator for the browser.",
       "language": "JavaScript",
-      "tags": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ]
+      "tags": ["HTML", "CSS", "JavaScript"]
     },
     {
       "name": "DSA-C-programming",
       "url": "https://github.com/medhanasoorya2007/DSA-C-programming",
       "description": "Data structures and algorithms practice, written in C.",
       "language": "C",
-      "tags": [
-        "DSA",
-        "C"
-      ]
+      "tags": ["DSA", "C"]
     },
     {
       "name": "diabetic-retinopathy",
       "url": "https://github.com/medhanasoorya2007/diabetic-retinopathy",
       "description": "Diabetic retinopathy project. Code coming soon.",
       "language": "",
-      "tags": [
-        "Health",
-        "WIP"
-      ]
+      "tags": ["Health", "WIP"]
     }
   ],
   "links": [
@@ -132,36 +116,18 @@
       "border": "#CBDAF0",
       "text": "#0B1A33",
       "muted": "#546A8C",
-      "levels": [
-        "#E1EAF6",
-        "#B9D3F7",
-        "#6FA8F2",
-        "#1F6FEB",
-        "#0A3C94"
-      ],
+      "levels": ["#E1EAF6", "#B9D3F7", "#6FA8F2", "#1F6FEB", "#0A3C94"],
       "glow": "#8CBBFF",
-      "extra": [
-        "#0E9AA7",
-        "#6D5BD0"
-      ]
+      "extra": ["#0E9AA7", "#6D5BD0"]
     },
     "dark": {
       "card": "#0B1220",
       "border": "#1D2B45",
       "text": "#E8F1FF",
       "muted": "#8DA2C4",
-      "levels": [
-        "#131F33",
-        "#0F3A7D",
-        "#1A5FCC",
-        "#388BFD",
-        "#8FC2FF"
-      ],
+      "levels": ["#131F33", "#0F3A7D", "#1A5FCC", "#388BFD", "#8FC2FF"],
       "glow": "#D6E8FF",
-      "extra": [
-        "#2DD4E0",
-        "#A78BFA"
-      ]
+      "extra": ["#2DD4E0", "#A78BFA"]
     }
   }
 }
