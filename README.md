@@ -23,18 +23,18 @@
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
-  <img src="profile/cards/stats-light.svg" alt="GitHub stats: 58 commits, 4 PRs, 0 issues, 1 stars, 10 repos" width="49%">
+  <img src="profile/cards/stats-light.svg" alt="GitHub stats: 59 commits, 4 PRs, 0 issues, 9 stars, 10 repos" width="49%">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
-  <img src="profile/cards/languages-light.svg" alt="Languages: JavaScript 32%, Python 30%, CSS 13%, TypeScript 13%, C 11%, Other 1%" width="49%">
+  <img src="profile/cards/languages-light.svg" alt="Languages: JavaScript 32%, Python 29%, CSS 13%, TypeScript 13%, C 11%, Other 1%" width="49%">
 </picture>
 </p>
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
-  <img src="profile/cards/streak-light.svg" alt="Contribution streak: 70 contributions in the last year, current streak 2 days, longest streak 3 days" width="100%">
+  <img src="profile/cards/streak-light.svg" alt="Contribution streak: 71 contributions in the last year, current streak 3 days, longest streak 3 days" width="100%">
 </picture>
 </p>
 
